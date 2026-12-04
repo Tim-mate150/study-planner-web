@@ -1,0 +1,46 @@
+name: CI — Проверка кода и автотесты
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Проверка оформления кода (ESLint)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Загрузка кода
+        uses: actions/checkout@v4
+
+      - name: Настройка Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Запуск ESLint
+        run: npm run lint
+
+  test-and-build:
+    name: Автотесты и сборка
+    runs-on: ubuntu-latest
+    steps:
+      - name: Загрузка кода
+        uses: actions/checkout@v4
+
+      - name: Настройка Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Запуск тестов (Vitest)
+        run: npm test
+
+      - name: Проверка сборки (Vite)
+        run: npm run build

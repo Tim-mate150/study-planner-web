@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Планировщик самостоятельного обучения</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Планировщик самостоятельного обучения</h1>
+        <p class="subtitle">Учебные цели, занятия и контроль прогресса</p>
+      </div>
+      <form id="server-form" class="server-box">
+        <label for="server-url">Адрес сервера</label>
+        <div class="server-row">
+          <input id="server-url" type="text" placeholder="localhost:8000" required />
+          <button type="submit" class="btn btn-primary">Подключиться</button>
+        </div>
+        <div id="connection-status" class="status-badge status-idle">Не проверено</div>
+      </form>
+    </header>
+
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <section id="summary-section" class="summary-grid" aria-label="Общая сводка">
+      <div class="card stat-card">
+        <span class="stat-label">Учебных целей</span>
+        <strong id="stat-goals" class="stat-value">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Выполнено задач</span>
+        <strong id="stat-tasks" class="stat-value">0 / 0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Общий прогресс</span>
+        <strong id="stat-progress" class="stat-value">0%</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Время обучения</span>
+        <strong id="stat-time" class="stat-value">0 мин / 0 мин</strong>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Разделы">
+      <button type="button" class="tab-btn active" data-tab="goals">Учебные цели</button>
+      <button type="button" class="tab-btn" data-tab="tasks">Все задачи (План)</button>
+    </nav>
+
+    <main id="tab-goals" class="tab-panel">
+      <section class="card">
+        <h2>Новая учебная цель</h2>
+        <form id="goal-form" class="form-grid">
+          <input id="goal-title" type="text" placeholder="Название цели" required maxlength="200" />
+          <input id="goal-date" type="date" aria-label="Целевая дата" />
+          <input id="goal-description" type="text" placeholder="Краткое описание (необязательно)" maxlength="1000" class="span-2" />
+          <button type="submit" class="btn btn-primary">Добавить цель</button>
+        </form>
+      </section>
+
+      <section id="goals-list" class="goals-list"></section>
+    </main>
+
+    <section id="tab-tasks" class="tab-panel hidden">
+      <div class="card filter-bar">
+        <label>
+          Статус:
+          <select id="filter-status">
+            <option value="">Все статусы</option>
+            <option value="todo">К выполнению</option>
+            <option value="in_progress">В процессе</option>
+            <option value="done">Выполнено</option>
+          </select>
+        </label>
+        <label>
+          Дата занятия:
+          <input id="filter-date" type="date" />
+        </label>
+        <button type="button" id="filter-reset" class="btn btn-secondary">Сбросить</button>
+      </div>
+
+      <div id="all-tasks-list" class="tasks-list"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
