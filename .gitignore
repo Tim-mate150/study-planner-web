@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.onetoc2
 .DS_Store
+.idea/
